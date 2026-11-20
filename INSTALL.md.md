@@ -1,109 +1,41 @@
-# Linux Installation Guide for AutoDoc
+# AutoDoc Installation Guide
 
-This guide provides tested, distribution-specific instructions for installing AutoDoc on **Arch Linux**, **Debian**, and **Ubuntu**, fully compliant with modern Linux packaging policies (**PEP 668** `externally-managed-environment`).
+## Overview
+This document provides detailed instructions for installing AutoDoc on various Linux distributions, including Arch Linux, Debian, and Ubuntu. It also includes guidance on installing Ollama for local model inference and enabling GPU acceleration on Linux.
 
-## Installation Methods
+## Classes & Types
+No classes, structs, or interfaces are defined in this file.
 
-### Automated One-Step Installer (Recommended)
+## Functions
+No standalone functions are defined in this file.
 
-AutoDoc includes an installer script that auto-detects your distribution, checks prerequisites, creates an isolated environment in `~/.local/share/autodoc/venv`, and links the executable to `~/.local/bin/autodoc`:
+## Dependencies & Integration
+The installation guide does not explicitly list dependencies. However, it assumes the following:
+- `python3`, `python3-pip`, `python3-venv`, and `git` are installed on the target system.
+- `pipx` is used for installing AutoDoc in an isolated environment, which is a common practice for Python applications.
 
+## Examples & Notes
+### Installing AutoDoc
+To install AutoDoc on Arch Linux, Debian, or Ubuntu, follow the steps outlined in the guide. The recommended method is to use the automated one-step installer script provided in the `install.sh` file.
+
+### Installing Ollama
+To use local models with AutoDoc, Ollama must be installed. The guide provides a script to install Ollama and instructions on how to pull the 8GB-optimized coding model.
+
+### Enabling GPU Acceleration
+For GPU acceleration, ensure the appropriate drivers and libraries are installed. The guide provides instructions for Nvidia and AMD GPUs.
+
+### Verifying Installation
+After installation, ensure that the `~/.local/bin` directory is included in your `PATH` and that the `autodoc` command is available. Running `autodoc --help` should display the help menu, confirming that AutoDoc is installed correctly.
+
+## Usage Example
 ```bash
+# Install AutoDoc using the one-step installer
 cd autodoc
 ./install.sh
-```
 
-### Distribution-Specific Manual Instructions
-
-#### Arch Linux / Manjaro / EndeavourOS
-
-On Arch Linux, the base python package includes `venv`, but system-wide pip is protected:
-
-```bash
-# 1. Install prerequisites with pacman
-sudo pacman -S --needed python python-pip git
-
-# 2. Recommended: Install via pipx (isolated CLI tools)
-sudo pacman -S --needed python-pipx
-pipx install /path/to/autodoc
-
-# --- OR via virtual environment ---
-python3 -m venv ~/.local/share/autodoc/venv
-~/.local/share/autodoc/venv/bin/pip install -e /path/to/autodoc
-mkdir -p ~/.local/bin
-ln -sf ~/.local/share/autodoc/venv/bin/autodoc ~/.local/bin/autodoc
-```
-
-#### Debian 12 (Bookworm) / Debian 11
-
-On Debian, `python3-venv` is packaged separately and must be explicitly installed:
-
-```bash
-# 1. Update and install system dependencies
-sudo apt-get update
-sudo apt-get install -y python3 python3-pip python3-venv git
-
-# 2. Recommended: Install via pipx
-sudo apt-get install -y pipx
-pipx ensurepath
-pipx install /path/to/autodoc
-
-# --- OR via virtual environment ---
-python3 -m venv ~/.local/share/autodoc/venv
-~/.local/share/autodoc/venv/bin/pip install --upgrade pip
-~/.local/share/autodoc/venv/bin/pip install -e /path/to/autodoc
-mkdir -p ~/.local/bin
-ln -sf ~/.local/share/autodoc/venv/bin/autodoc ~/.local/bin/autodoc
-```
-
-#### Ubuntu (24.04 LTS / 22.04 LTS / 20.04)
-
-Ubuntu 23.04+ strictly enforces PEP 668:
-
-```bash
-# 1. Update and install required system packages
-sudo apt update
-sudo apt install -y python3 python3-pip python3-venv git
-
-# 2. Recommended: Install via pipx
-sudo apt install -y pipx
-pipx ensurepath
-pipx install /path/to/autodoc
-
-# --- OR via manual venv ---
-python3 -m venv ~/.local/share/autodoc/venv
-~/.local/share/autodoc/venv/bin/pip install --upgrade pip
-~/.local/share/autodoc/venv/bin/pip install -e /path/to/autodoc
-mkdir -p ~/.local/bin
-ln -sf ~/.local/share/autodoc/venv/bin/autodoc ~/.local/bin/autodoc
-```
-
-## Installing Ollama (For Local 8GB VRAM Inference)
-
-To use local models (`qwen2.5-coder:7b`, `llama3.1:8b`), install Ollama on any Linux distro:
-
-```bash
-# Official Linux install script
-curl -fsSL https://ollama.com/install.sh | sh
-
-# Pull the 8GB-optimized coding model (~4.7GB download)
-ollama pull qwen2.5-coder:7b
-```
-
-### Enabling GPU Acceleration on Linux
-- **Nvidia GPUs**: Ensure `nvidia-driver` / `cuda` is installed. Ollama will automatically use NVidia CUDA.
-- **AMD GPUs**: Ensure `rocm` is installed. Ollama supports ROCm out of the box on Linux.
-
-## Verifying the Installation
-
-Make sure `~/.local/bin` is in your `PATH`:
-
-```bash
-# Add to ~/.bashrc or ~/.zshrc if not present:
+# Verify installation
 export PATH="$HOME/.local/bin:$PATH"
-```
-
-Verify `autodoc` runs:
-```bash
 autodoc --help
 ```
+
+This guide provides a comprehensive and detailed approach to installing AutoDoc on various Linux distributions, ensuring a smooth setup for users.
